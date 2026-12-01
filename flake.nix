@@ -91,9 +91,16 @@
               protobuf
             ];
 
+            # openssl-crate = pkgs.openssl.
             buildInputs = with pkgs; [
+              aws-lc
               openssl
+              zstd
             ];
+            # Gateway crates include files from their workspace's shared generated directory.
+            prePatch = ''
+              ln -s "$cargoDepsCopy"/rustfs-gateway-core-*/generated "$cargoDepsCopy/../generated"
+            '';
 
             cargoBuildFlags = [
               "--package"
